@@ -184,6 +184,17 @@ A BOF is not required to form a WG; an AD can charter a well-organised proposal 
 - Input from operators and deployers.
 - A proposed charter, and the BOF questions, floated in advance.
 
+The BOF puts these questions to the room:
+
+1. Is the problem statement well understood, solvable and useful to solve?
+2. Is the IETF the right place to do the work?
+3. Is the initial scope in the draft charter correct?
+4. Are the initial deliverables in the draft charter correct?
+5. Should a WG be formed on the topic, with a charter based on the draft charter?
+6. Are you willing to help write or review drafts in the WG?
+
+Recommend a BOF when the list discussion already supports a yes to each. Name the questions the list would answer no or unsure to; each is work remaining. Step 2 answers question 2 and the evidence from step 6 answers question 6.
+
 Timing: RFC 5434 says to start three to four months before the meeting. The formal request goes through the Datatracker, by the BOF deadline in its important dates; contact an AD, or `iesg@ietf.org`, first. A topic generally gets two BOFs, and the second must show every earlier issue resolved.
 
 ## 7. Tell the human what they are signing up for
