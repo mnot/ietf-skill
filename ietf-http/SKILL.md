@@ -554,6 +554,18 @@ Tunnelling indicates that the application is unlikely to realise most of the ben
 
 Tunnelling is not forbidden in specifications, but careful attention needs to be paid to how HTTP is used, because authors that do not engage deeply with the protocol often make invalid assumptions about how the protocol is deployed -- for example, assuming that connections are stateful.
 
+### Endpoints
+
+A specification organised around "endpoints" -- each a path and a method naming an operation -- has usually designed a remote procedure call interface and mapped it onto HTTP. BCP 56 has applications focus their specifications on their resources (Section 3.1 of RFC 9205), and specify server behaviour as resources identified by link relations, the media types they consume and produce, and the fields they use (Section 4.2 of RFC 9205). Neither BCP 56 nor BCP 190 uses "endpoint"; RFC 9110 uses it only for the ends of the communication chain.
+
+Where a document lists endpoints, check for:
+
+* fixed paths (see "Linking");
+* operations named in the path or the content instead of expressed through method semantics (see "Tunnelling");
+* state a client can only get as the result of an operation, with no resource to GET, which gives up caching and linking.
+
+Recast each endpoint as a resource type: what its state is, which formats represent it, which methods apply, and how a client finds it. See "Define Your Resources and Representations".
+
 ### Stateful Connections
 
 HTTP's use of the underlying transport protocol is stateless. Just because two messages occurred on the same connection does not guarantee that they will remain on the same connection when forwarded to a downstream recipient.
