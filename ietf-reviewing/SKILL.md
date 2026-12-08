@@ -21,11 +21,13 @@ are out, taking Step 6 when the actor table lands. Bring it all back for Step 8,
 again over what survives its scope questions. Step 10 dispatches once more, over what survives
 Step 9.
 
-Five files sit beside this one, each read at the point it is called for:
+These files sit beside this one, each read at the point it is called for:
 
 - `special-cases.md` -- what a particular kind of review or document adds before the method
   starts. Step 1.
 - `nits.md` -- running idnits, and the checks it does not reach. Step 3.
+- `nits-by-hand.md` -- the idnits checks, by hand, where idnits is not installed. Step 3, from
+  `nits.md`.
 - `quoting.md` -- checking a quote against the text it came from. Step 8.
 - `findings.md` -- the shape of the output. Step 11.
 - `delivering.md` -- writing the review, or filing issues. Optional, and after Step 11.

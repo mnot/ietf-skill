@@ -32,6 +32,12 @@ These skills are about *how to participate*. To actually read the public record 
 
 The MCP server also serves these norms (as tools), but installing both does no harm.
 
+## Checking nits
+
+For full function, `ietf-reviewing` needs [idnits](https://github.com/ietf-tools/idnits) 3.x on
+your `PATH` -- `brew install idnits`, or `npm install -g @ietf-tools/idnits`. Without it, the
+skill checks nits by hand, which is slower and catches less.
+
 ## Install
 
 You need [`git`](https://git-scm.com/). Clone the repository once:
