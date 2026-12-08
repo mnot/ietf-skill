@@ -120,12 +120,17 @@ register:
 		echo "regenerated $$f from $(REGISTER_SRC)"; \
 	done
 
-# One zip per skill, for upload to claude.ai.
+# One zip per skill, for upload to claude.ai. Each carries LICENSE as
+# <skill>/LICENSE, staged in a temp dir so the source tree stays as it is.
 zip: check
 	@mkdir -p $(ZIP_DIR)
 	@for s in $(SKILLS); do \
 		rm -f "$(ZIP_DIR)/$$s.zip"; \
-		zip -r -q "$(ZIP_DIR)/$$s.zip" "$$s" -x '*/.*'; \
+		zip -r -q "$(ZIP_DIR)/$$s.zip" "$$s" -x '*/.*' || exit 1; \
+		tmp=$$(mktemp -d); \
+		mkdir "$$tmp/$$s" && cp LICENSE "$$tmp/$$s/" && \
+		( cd "$$tmp" && zip -q "$(CURDIR)/$(ZIP_DIR)/$$s.zip" "$$s/LICENSE" ); \
+		rc=$$?; rm -rf "$$tmp"; [ $$rc = 0 ] || exit 1; \
 		echo "built $(ZIP_DIR)/$$s.zip"; \
 	done
 
