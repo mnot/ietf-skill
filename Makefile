@@ -38,10 +38,7 @@ TOOL_DIRS := \
 # The subset of the above that actually exists right now.
 PRESENT := $(foreach d,$(TOOL_DIRS),$(wildcard $(d)))
 
-# Skills that carry a reference/ directory need zipping for claude.ai upload;
-# single-file skills are uploaded as a bare SKILL.md instead (see README).
-ZIP_SKILLS := ietf-reviewing ietf-http
-ZIP_DIR    := dist
+ZIP_DIR := dist
 
 .DEFAULT_GOAL := list
 .PHONY: list help install update uninstall register zip \
@@ -123,12 +120,12 @@ register:
 		echo "regenerated $$f from $(REGISTER_SRC)"; \
 	done
 
-# Build claude.ai-uploadable zips for the skills that carry a reference/ dir.
+# One zip per skill, for upload to claude.ai.
 zip: check
 	@mkdir -p $(ZIP_DIR)
-	@for s in $(ZIP_SKILLS); do \
+	@for s in $(SKILLS); do \
 		rm -f "$(ZIP_DIR)/$$s.zip"; \
-		zip -r -q "$(ZIP_DIR)/$$s.zip" "$$s" -x '.*'; \
+		zip -r -q "$(ZIP_DIR)/$$s.zip" "$$s" -x '*/.*'; \
 		echo "built $(ZIP_DIR)/$$s.zip"; \
 	done
 

@@ -11,8 +11,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch the annotated tag
+        run: git fetch --force origin "+${GITHUB_REF}:${GITHUB_REF}"
       - run: make zip
-      - uses: softprops/action-gh-release@v2
+      - name: Extract release notes from the tag message
+        run: git tag -l --format='%(contents:body)' "${GITHUB_REF_NAME}" > dist/release-notes.md
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
+          body_path: dist/release-notes.md
           files: dist/*.zip
