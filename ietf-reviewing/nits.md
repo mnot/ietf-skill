@@ -26,15 +26,15 @@ A skip is recorded, not silent.
 
 ## The dispatch
 
-Hand over the draft text, the draft's filename, the intended status, the stage row above, and this
-file. The dispatched context runs the tool, interprets what comes back, and returns the surviving
+Hand over the draft text, the draft's filename, the intended status, the stage row above, this
+file, and the path to `nits-by-hand.md`. The dispatched context runs the tool, interprets what comes back, and returns the surviving
 items in the shape at the end of this file, scoped to the row it was given. The raw report stays
 there.
 
 ## Run idnits rather than emulating it
 
-Run `idnits --version`. Without a 3.x version, do not fetch or install one; check by hand, per
-*Without idnits* below.
+Run `idnits --version`. Without a 3.x version, do not fetch or install one. Run the checks in
+`nits-by-hand.md` instead, and record the missing tool for *Could not obtain*.
 
 Fetch `https://www.ietf.org/archive/id/draft-<name>-<NN>.xml`, and the `.txt` where there is no
 XML. Then:
@@ -57,22 +57,9 @@ idnits covers all of this. Do not hand-check any of it:
 - obsoleted RFCs and superseded draft revisions
 - references against the intended status
 - the RFC 8174 boilerplate against the keywords used
-- line and page length, tabs, form feeds and control characters
+- line length, tabs, form feeds and control characters
 - example domains and addresses
 - the author count
-
-### Without idnits
-
-Check these by hand:
-
-- expiry and document dates
-- line length, tabs and form feeds
-- boilerplate presence
-- citations against the reference list
-- the header's `Obsoletes:` and `Updates:` against the abstract
-
-Leave reference status, obsoletion and revision currency. Record them and the missing tool for
-*Could not obtain*.
 
 ## Interpreting the output
 
