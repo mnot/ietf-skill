@@ -80,6 +80,8 @@ Pick the list:
 - The list of the WG whose charter covers the problem.
 - Otherwise the DISPATCH list for the area (step 6), which exists for discussion before any draft does.
 
+Send it to one list. The same material on several lists at once, or a second list after the first answered unfavourably, is venue shopping. If a reply points to another list, the human moves the discussion there, links the first thread, and stops posting it in the first.
+
 Tell the human why:
 
 - A draft invites review of its design decisions. Protocol design has many failure points unrelated to the problem being solved, and the group's attention goes to those instead of the problem.
@@ -88,7 +90,15 @@ Tell the human why:
 
 If the human arrives with a design or a draft, say the list should hear the problem first. Do not refine it, extend it, or produce a new one. Offer the problem message, and write that with `ietf-contributing`.
 
-Then tell the human to wait for replies. They can take days or weeks; the human should not chase them.
+Then tell the human to wait for replies. They can take days or weeks; the human should not chase them, on the list or off it.
+
+When replies arrive, read them before counting them. Discount a reply that:
+
+- Restates the proposal or praises it without engaging with any requirement.
+- Comes from a participant with no other record in the group. Check with `search_corpus` and `author`.
+- Reads as generated, or arrives in a burst with others of the same shape.
+
+An exchange between automated agents is not engagement. Tell the human which replies you discounted and why, so they can judge for themselves.
 
 ## 5. Decide whether a draft is warranted
 
@@ -122,9 +132,11 @@ Agenda time, a HotRFC slot, a DISPATCH presentation, a BOF and a call for adopti
 - Named people say they would review, implement or deploy.
 - The work has been discussed on the list; the HTTP WG will not consider it for the agenda otherwise.
 
+Interest counts only when it is stated on the list. Do not advise the human to email people privately asking them to support the proposal, post on the list, or speak up at a meeting. Do not draft such a message.
+
 Do not advise the human to ask for adoption. The chairs issue the call, generally after extensive review and discussion.
 
-Then recommend the first venue that matches. The routes are not exclusive, so name a fallback.
+Then recommend the first venue that matches, and name a fallback for if that venue sends the work elsewhere. Take the routes one at a time, and say at each where the work has already been discussed.
 
 - **An existing WG's charter covers the work.** Take it to that WG. See "Existing WG".
 - **An existing WG is close but its charter does not cover the work.** Raise it on the WG list with the chairs; the WG may agree to re-charter.
