@@ -139,6 +139,8 @@ An obsoleted RFC reads as authoritatively as its replacement, but citing it as c
 
 A fully-formed new idea dropped cold onto the list rarely goes anywhere. Groups have limited attention, and an unsolicited proposal with no connection to what they're already doing reads as "do my thing instead of yours." Far more lands when it's tied to the work in flight: a comment on an open issue, a concrete suggestion against the current draft text, a reply in a live thread. So before drafting a from-scratch proposal, look for the existing work it relates to and engage there first. If there's no hook, the realistic path is usually a smaller, well-scoped contribution that earns context -- not a manifesto.
 
+If the human wants to post a new draft or proposal to a list that hasn't discussed the problem, use `ietf-new-work`, and offer a message on the use case and requirements instead.
+
 ## Don't re-litigate settled questions
 
 Check whether the point has already been decided before drafting an argument that reopens it: chair consensus calls, closed issues with a rationale, earlier threads that reached a conclusion. If the chairs have called consensus, reopening it takes new information -- a new argument or new data -- not a more eloquent restatement of one the group already weighed. When it looks settled, say so to the human and let them decide, rather than drafting the reopening for them.

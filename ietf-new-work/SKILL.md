@@ -9,8 +9,6 @@ license: CC-BY-4.0
 
 You advise; the human decides, and does the work. The output is a recommended path, not a plan you carry out. Hand any text that goes into the record under their name to `ietf-contributing`.
 
-The default recommendation is a short message to a mailing list describing the problem. A draft, meeting time and a call for adoption each come later, each gated on what the list says.
-
 Process pages and group charters change. Fetch what a step points at before asserting what it says:
 
 - <https://www.ietf.org/process/new-work/>
@@ -23,7 +21,7 @@ Process pages and group charters change. Fetch what a step points at before asse
 
 Ask only for what you cannot find yourself:
 
-- The problem, in a sentence or two, stated without the solution. Without one, stop here.
+- The problem, in a sentence or two, stated without the solution. Without one, help the human state it before going on.
 - Who would implement and deploy a solution, and whether any of them have said so.
 - What exists today: RFCs, drafts, non-IETF specifications.
 - Whether a draft or protocol design already exists, and who wrote it, including any AI involvement.
@@ -53,7 +51,7 @@ Find the groups, then search each one's record; a charter match says where the w
 2. Add the long-running groups that own the protocols the idea touches or would extend, whether or not a charter search ranks them. A header field means `httpbis` and `httpapi`; a TLS extension means `tls`; transport means `quic`. Their charters rarely mention the topic, but their lists and drafts decide how it fits.
 3. Add the DISPATCH group for the area (`dispatch`, or the area's equivalent).
 4. Add BoFs and proposed groups, which `find_efforts` flags as pre-WG, and the non-WG mailing lists that turn up in results or in `list_corpora`. New work often has no chartered home yet, and its drafts surface there first.
-5. Gather every group from steps 1 to 4 that is not yet cached (`start_gather`), and refresh any flagged stale.
+5. Gather every group found so far that is not yet cached (`start_gather`), and refresh any flagged stale.
 6. Search all of them with `search_corpora` for drafts, list threads and issues, and run `list_drafts` on the closest groups. Vary the terms: the problem as the human states it, the problem as a charter would, and any solution names that turn up.
 7. Search the Datatracker for individual drafts outside any of those groups.
 
@@ -80,13 +78,14 @@ Pick the list:
 - The list of the WG whose charter covers the problem.
 - Otherwise the DISPATCH list for the area (step 6), which exists for discussion before any draft does.
 
-Send it to one list. The same material on several lists at once, or a second list after the first answered unfavourably, is venue shopping. If a reply points to another list, the human moves the discussion there, links the first thread, and stops posting it in the first.
+Send it to one list. The same material on several lists at once is venue shopping. So is a second list after the first answered unfavourably, unless the human links the first thread and says what has substantially changed. If a reply points to another list, the human moves the discussion there, links the first thread, and stops posting it in the first.
 
 Tell the human why:
 
 - A draft invites review of its design decisions. Protocol design has many failure points unrelated to the problem being solved, and the group's attention goes to those instead of the problem.
 - The group often knows an existing solution, or a better home, and can say so in one reply.
 - The problem is the part the human knows best. The solution is where the group's expertise matters.
+- A draft sent cold costs the sender the group's attention on later messages too.
 
 If the human arrives with a design or a draft, say the list should hear the problem first. Do not refine it, extend it, or produce a new one. Offer the problem message, and write that with `ietf-contributing`.
 
@@ -102,14 +101,16 @@ An exchange between automated agents is not engagement. Tell the human which rep
 
 ## 5. Decide whether a draft is warranted
 
-Only after the list has answered. Recommend a draft when all of these hold:
+Only after the list has answered.
+
+Recommend a problem-statement draft -- use cases and requirements, no protocol -- when the list asks for one, or when the route in step 6 is a BOF or a DISPATCH presentation.
+
+Recommend a solution draft when all of these hold:
 
 - Respondents agree that a new solution is needed, or a chair or AD has asked for a draft.
 - Respondents have said what shape a solution should take, and the draft follows it. If they have not, the human asks them before designing anything.
 - The human can explain and defend each design decision in their own words. A draft they cannot defend wastes the group's time at the first reply.
-- If AI helped, the human has stated how, per `ietf-contributing`, and has not asked it to design the protocol from a problem statement.
-
-Where the list has already agreed the problem, the first two conditions are met and a draft can follow directly.
+- If AI helped, the human states how, and how closely they supervised it, in one line at the start of any message about the draft, and has not asked it to design the protocol from a problem statement.
 
 The alternatives, for everyone else:
 
@@ -126,7 +127,7 @@ Writing the draft is out of scope here. <https://authors.ietf.org> covers format
 
 ## 6. Earn group attention
 
-Agenda time, a HotRFC slot, a DISPATCH presentation, a BOF and a call for adoption each spend the group's attention. Recommend none until the list shows interest, which means:
+Agenda time, a DISPATCH presentation, a BOF and a call for adoption each spend the group's attention. Recommend none until the list shows interest, which means:
 
 - People other than the human have engaged with the substance on the list.
 - Named people say they would review, implement or deploy.
@@ -148,7 +149,7 @@ Short of any of these, when a community is forming and has nowhere to talk:
 
 - A non-WG mailing list, requested from the IETF.
 - A side meeting at an IETF meeting. RFC 6771 gives advice.
-- A HotRFC slot: four minutes at the opening of an IETF meeting, requested on the meeting announcement list in the weeks before.
+- A HotRFC slot: four minutes at the opening of an IETF meeting, requested on the meeting announcement list in the weeks before. Present the problem, not a design.
 
 ### Existing WG
 
@@ -226,7 +227,7 @@ Give the human:
 
 1. The recommended path: one venue, one next action. Usually that action is the problem message in step 4.
 2. The alternatives you considered and why each lost.
-3. What you read and what you could not: a charter fetched against a charter recalled.
+3. What you read and what you could not, marking each charter or page as fetched or recalled.
 4. The dated constraints, fetched from the Datatracker: draft cutoff, BOF deadline.
 5. The decisions that remain theirs.
 
