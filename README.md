@@ -16,13 +16,15 @@ documents and carry no official standing.
 All are Markdown and plain text, with no executables. `ietf-http` and `ietf-reviewing` also bundle
 the RFCs they rely on, so the assistant can read them instead of recalling them.
 
-## Querying the record
+## Dependencies
+
+### Querying the record
 
 These skills are about *how to participate*. To actually read the public record of an effort -- mailing list, drafts, RFCs, GitHub issues, minutes -- install the [ietf-llm](https://pypi.org/project/ietf-llm/) MCP server.
 
 The MCP server also serves these norms (as tools), but installing both does no harm.
 
-## Checking nits
+### Checking nits
 
 For full function, `ietf-reviewing` needs [idnits](https://github.com/ietf-tools/idnits) 3.x on
 your `PATH` -- `brew install idnits`, or `npm install -g @ietf-tools/idnits`. Without it, the
@@ -89,11 +91,3 @@ Then re-run the copy command for your tool to overwrite the installed copies -- 
 ## How they activate
 
 You don't invoke these manually. Your assistant reads each skill's short description at startup and loads the full guidance on its own when your task matches -- `ietf-contributing` when you ask it to help draft a message, comment, or review that goes out under your name; `ietf-interpreting` when you ask what a group decided or whether there's consensus; `ietf-reviewing` when you ask it to review or assess a draft; `ietf-http` when the draft in front of it defines a protocol or API over HTTP.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-See [LICENSE](LICENSE).
