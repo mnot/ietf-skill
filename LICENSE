@@ -6,6 +6,12 @@ including commercially, provided you give appropriate credit. The full
 license text follows; the canonical copy is at
 https://creativecommons.org/licenses/by/4.0/legalcode.
 
+The .txt files under ietf-http/reference/ and ietf-reviewing/reference/
+are excluded. They are RFCs, Copyright (c) the IETF Trust or the Internet
+Society and the persons identified as their authors, reproduced under the
+IETF Trust's legal provisions; the NOTICE file in each of those
+directories gives the details.
+
 -----------------------------------------------------------------------
 
 Attribution 4.0 International
