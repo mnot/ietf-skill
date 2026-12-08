@@ -204,7 +204,6 @@ A RECOMMENDED or default path is still a fixed path, and so is a path that examp
 
 The one exception to this is a `/.well-known` URI -- see "Discovery".
 
-A path-absolute reference in Location (`/widgets/1`) resolves against the target URI (Section 10.2.2 of HTTP), so it lands at the server root, outside any base path the deployment chose. Where a document requires a "full URI" in a field or in content, define what it means.
 
 Instead of statically defining URI paths, it is RECOMMENDED that applications define and use typed links -- either by adding URIs with specific semantics to application-specific representation formats, or by using the generically-typed link relations defined in [RFC 8288](https://www.rfc-editor.org/info/rfc8288/).
 
