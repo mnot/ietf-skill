@@ -372,10 +372,11 @@ Applications MUST only use registered status codes, and MUST NOT re-specify thei
 
 One response that carries the result of several independent operations needs a status code for the whole as well as a result for each. 207 (Multi-Status) provides one (Section 11.1 of RFC 4918). Its default content is XML (Section 13 of RFC 4918), so a document using another format has to define it. See also "Batch Operations".
 
-
 ### Problem Details
 
-Where a document uses [Problem Details](https://www.rfc-editor.org/rfc/rfc9457), check that:
+[Problem Details](https://www.rfc-editor.org/rfc/rfc9457) are designed for a specific use -- adding information to an existing HTTP status code in a response, so that the application doesn't have to define its own format. They are not a generic warning or error reporting mechanism in HTTP, and should map one-to-one with a status code (or small set of them). If a use falls outside of this, recommend defining a separate format.
+
+Where a document uses them, check that:
 
 * each problem type documents its type URI, a title, and the status code it is used with (Section 4 of RFC 9457);
 * the `status` member, where present, equals the response's status code (Section 3.1.2 of RFC 9457) -- so a problem details object describes the response it is in, and doesn't fit as a per-item entry in a response that reports several results;
