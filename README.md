@@ -20,7 +20,13 @@ the RFCs they rely on, so the assistant can read them instead of recalling them.
 
 ### Querying the record
 
-These skills are about *how to participate*. To actually read the public record of an effort -- mailing list, drafts, RFCs, GitHub issues, minutes -- install the [ietf-llm](https://pypi.org/project/ietf-llm/) MCP server.
+**Install the [ietf-llm](https://pypi.org/project/ietf-llm/) MCP server as well.** These skills
+say *how to participate*; ietf-llm gives your assistant the record itself -- the mailing list,
+drafts, RFCs, GitHub issues and minutes of an effort, plus live Datatracker state. Without it, the
+assistant falls back on Web searches and its own recall, and both miss things silently.
+
+`ietf-reviewing` is built around it. An informal read works without it, but a review for the record
+can't confirm that an issue was never raised in the group, so every such claim stays unverified.
 
 The MCP server also serves these norms (as tools), but installing both does no harm.
 
