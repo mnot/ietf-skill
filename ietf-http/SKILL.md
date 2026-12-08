@@ -394,7 +394,6 @@ Otherwise, it is usually better to convey application-specific information elsew
 
 The semantics of existing fields MUST NOT be redefined without updating their registration or defining an extension to them (where that is allowed). For example, an application cannot specify that the Location header field has a special meaning in a certain context.
 
-Accept, likewise, states the client's preferences for the response's media type (Section 12.5.1 of HTTP). It doesn't choose the status code, whether the response has content, or which operation the server performs. A client that wants no content in a successful response can send `Prefer: return=minimal` (Section 4.2 of RFC 7240); the server still decides.
 
 Request header fields used to select ("vary") a response have consequences for caching, and need careful consideration; see "Caching". Fields that carry application state (e.g., Cookie) have their own considerations; see "Security".
 
