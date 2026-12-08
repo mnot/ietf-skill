@@ -239,6 +239,15 @@ If an application needs redirects to be followed automatically, it MUST say so, 
 Redirects can be cached when appropriate cache directives are present, but they aren't "sticky": redirecting one URI doesn't imply that similar URIs (e.g., with different query parameters) are redirected.
 
 Applications are encouraged to specify that 301 and 302 change the subsequent request method from POST (but no other method) to GET, for compatibility with browsers. A redirected request's header fields are generally copied from the original, but some change -- e.g., Authorization and Cookie will change if the origin (and sometimes path) changes. If a request header field the application defines needs to be modified or removed on redirect, say so -- but don't rely on it, since generic clients won't be aware of the requirement.
+### Content Negotiation
+
+Proactive content negotiation is most often used to negotiation compression of the message content, using Accept-Encoding. Formats can be negotiated with Accept, and language with Accept-Language.
+
+Be aware that using proactive content negotiation can impact cache efficiency, and requires Vary to be sent on responses. In most cases, reactive content negotiation (i.e., allowing clients to pick between multiple links) is more efficient.
+
+Proactive content negotiation headers like Accept state the client's preferences for the response (for Accept, the media type). They don't choose the status code, whether the response has content, or which operation the server performs.
+
+A client that wants no content in a successful response can send `Prefer: return=minimal` (Section 4.2 of RFC 7240); the server still decides.
 
 ### Callbacks and Webhooks
 
