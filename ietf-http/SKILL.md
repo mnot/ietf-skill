@@ -583,7 +583,6 @@ An endpoint that accepts several operations in one request and returns their res
 
 Ask what the batch provides that concurrent requests don't -- ordering with stop on failure, or atomicity -- and whether the document specifies it.
 
-Where results come back as a list, give each one an explicit key to its operation, or state that the results match the request in order and count. Free text in a field such as `detail` isn't a key.
 
 ### Mandatory Features
 
