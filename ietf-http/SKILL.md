@@ -239,6 +239,7 @@ If an application needs redirects to be followed automatically, it MUST say so, 
 Redirects can be cached when appropriate cache directives are present, but they aren't "sticky": redirecting one URI doesn't imply that similar URIs (e.g., with different query parameters) are redirected.
 
 Applications are encouraged to specify that 301 and 302 change the subsequent request method from POST (but no other method) to GET, for compatibility with browsers. A redirected request's header fields are generally copied from the original, but some change -- e.g., Authorization and Cookie will change if the origin (and sometimes path) changes. If a request header field the application defines needs to be modified or removed on redirect, say so -- but don't rely on it, since generic clients won't be aware of the requirement.
+
 ### Content Negotiation
 
 Proactive content negotiation is most often used to negotiation compression of the message content, using Accept-Encoding. Formats can be negotiated with Accept, and language with Accept-Language.
