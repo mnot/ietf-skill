@@ -1,7 +1,7 @@
 ---
 name: ietf-reviewing
 description: How to review an Internet-Draft. Use when asked to review, critique, or assess a draft or specification -- a directorate or IETF Last Call review, a WGLC response, a dispatch or call-for-adoption assessment, or an informal "what do you make of this draft". Produces findings for a human reviewer rather than finished review text; writing the review is a separate, optional step.
-compatibility: Built around the ietf-llm MCP server for the gathered IETF record and live Datatracker state; an informal read works without it, but a review for the record degrades badly -- see the skill body. Uses rfcdiff for revision diffs, and the ietf-http skill for two of the architectural lens texts; both degrade gracefully. Dispatches subagents at three steps; where the harness requires the user to request them, Step 0 asks.
+compatibility: Built around the ietf-llm MCP server for the gathered IETF record and live Datatracker state; an informal read works without it, but a review for the record degrades badly -- see the skill body. Uses the ietf-http skill for two of the architectural lens texts, and degrades gracefully without it. Dispatches subagents at three steps; where the harness requires the user to request them, Step 0 asks.
 license: CC-BY-4.0
 ---
 
@@ -21,11 +21,13 @@ are out, taking Step 6 when the actor table lands. Bring it all back for Step 8,
 again over what survives its scope questions. Step 10 dispatches once more, over what survives
 Step 9.
 
-Five files sit beside this one, each read at the point it is called for:
+These files sit beside this one, each read at the point it is called for:
 
 - `special-cases.md` -- what a particular kind of review or document adds before the method
   starts. Step 1.
 - `nits.md` -- running idnits, and the checks it does not reach. Step 3.
+- `nits-by-hand.md` -- the idnits checks, by hand, where idnits is not installed. Step 3, from
+  `nits.md`.
 - `quoting.md` -- checking a quote against the text it came from. Step 8.
 - `findings.md` -- the shape of the output. Step 11.
 - `delivering.md` -- writing the review, or filing issues. Optional, and after Step 11.
@@ -35,7 +37,6 @@ Five files sit beside this one, each read at the point it is called for:
 **Check each tool before relying on it.** A tool named in your instructions is not a tool you have. If a tool is available, strongly prefer it to doing things yourself. In particular, if `ietf-llm` is available, you should only use tools like `curl` when you use it first and it doesn't return what you need.
 
 - **`ietf-llm`** -- the MCP server carrying the gathered record. Call `list_corpora` to check its proper operation.
-- **`rfcdiff`** -- the revision differ. Run `rfcdiff --version`.
 - **The `ietf-http` skill** -- the text behind the `rfc8820` and `rfc9205` rubrics. Resolve either
   one's `Text:` path.
 
@@ -63,9 +64,6 @@ See below for details.
   They take different filters, and neither takes the obvious `?doc=`. On the ballot endpoint that
   errors; on the assignment endpoint it is *ignored*, returning every assignment in the datatracker
   in a well-formed response. Keep the revision field on both -- it is the whole value of the join.
-- **No `rfcdiff`.** A single script, no install:
-  <https://raw.githubusercontent.com/ietf-tools/rfcdiff/main/rfcdiff>
-  Failing that, strip page headers, footers and form feeds before a raw `diff`.
 - **No subagents, or no permission to use them.** Steps 3, 8 and 10 are written around dispatch,
   and Step 0 settles which case you are in. Run the passes serially, in the order they are listed,
   and expect several times the wall-clock. 
@@ -393,12 +391,18 @@ grep the revisions for the one string (flattened, per `quoting.md`) rather than 
 
 **Fetch both sides rather than assuming either is on disk.** Older revisions are at
 `https://www.ietf.org/archive/id/draft-...-NN.txt`; `get_draft` returns whatever was gathered, so
-check which revision it gave you. Then `rfcdiff --diff --stdout old new`, which strips page headers,
-footers and form feeds -- the default mode writes a two-column HTML file and emits nothing.
-`--ab-diff --stdout` gives labelled OLD/NEW blocks where a finding needs both texts.
+check which revision it gave you. Then strip page headers, footers and form feeds from both, and
+diff:
+
+```
+for f in OLD NEW; do
+  tr -d '\r\f' < "$f" | grep -v -E '\[Page [0-9ivx]+\] *$|^(Internet-Draft|RFC [0-9]+) .* [0-9]{4} *$' > "$f.strip"
+done
+diff -u OLD.strip NEW.strip
+```
 
 **Find the predecessor, which is often not an earlier revision of this name.** Work that was
-adopted, renamed or re-chartered leaves its history under a different draft name, and `rfcdiff`
+adopted, renamed or re-chartered leaves its history under a different draft name, and a diff
 against -00 stops at the rename. `find_related` names it, as do the draft's own abstract and changes
 section, and the repo where one draft's source replaced another's.
 

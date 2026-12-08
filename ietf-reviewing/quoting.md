@@ -29,9 +29,6 @@ Watch for these failures in the recipe:
 Re-check by hand before doubting a return: a failed match here reads as a fabricated quote, and
 usually is not.
 
-The recipe locates a string. For a diff, strip page furniture line-wise and leave the line breaks
-alone.
-
 Where a case quotes more than one document -- the draft and an RFC it extends, say -- check each
 quote against the right file, not just against some file on disk. Both are present, so a match
 proves the string exists somewhere and not that you attributed it correctly.

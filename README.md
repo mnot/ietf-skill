@@ -11,27 +11,31 @@ as [Agent Skills](https://agentskills.io/).
 | [`ietf-http`](ietf-http/SKILL.md) | Best practices for writing IETF specifications that use or extend HTTP. |
 | [`ietf-new-work`](ietf-new-work/SKILL.md) | Bringing new work to the IETF -- whether it belongs there, whether to write an Internet-Draft, and whether to go to a working group, DISPATCH or a BOF. |
 
-The **Register** -- how text going into the record should read -- is authored once, in a fenced
-section of [`ietf-contributing/SKILL.md`](ietf-contributing/SKILL.md), and copied from there into
-every skill that depends on it: `make register` regenerates the copies, and `make check` fails when
-one is stale. `ietf-reviewing/register.md` is such a copy, so each skill stays self-contained and
-none has to reach across an install boundary to find it. Edit the source section, never a copy.
+They describe IETF community norms as understood by their author. They aren't normative IETF
+documents and carry no official standing.
 
-All are currently only Markdown and plain text, no executables. Two of them also
-bundle the text of the RFCs they point at, under a `reference/` directory, so the
-assistant can consult them directly instead of recalling them: `ietf-http` carries
-the specifications it summarises (BCP 56 / RFC 9205, RFC 9110, RFC 9111, BCP 190 /
-RFC 8820), and `ietf-reviewing` carries the guidance its review step applies
-(BCP 14 / RFC 2119 and RFC 8174, RFC 2804, RFC 3552, RFC 6709, RFC 6950, RFC 6973,
-RFC 7258, RFC 7754, RFC 8890, RFC 9170, RFC 9614). Two of `ietf-reviewing`'s
-lenses -- BCP 190 / RFC 8820 and BCP 56 / RFC 9205 -- have a rubric but no bundled
-text, since `ietf-http` already carries both.
+All are Markdown and plain text, with no executables. `ietf-http` and `ietf-reviewing` also bundle
+the RFCs they rely on, so the assistant can read them instead of recalling them.
 
-## Querying the record
+## Dependencies
 
-These skills are about *how to participate*. To actually read the public record of an effort -- mailing list, drafts, RFCs, GitHub issues, minutes -- install the [ietf-llm](https://pypi.org/project/ietf-llm/) MCP server.
+### Querying the record
+
+**Install the [ietf-llm](https://pypi.org/project/ietf-llm/) MCP server as well.** These skills
+say *how to participate*; ietf-llm gives your assistant the record itself -- the mailing list,
+drafts, RFCs, GitHub issues and minutes of an effort, plus live Datatracker state. Without it, the
+assistant falls back on Web searches and its own recall, and both miss things silently.
+
+`ietf-reviewing` is built around it. An informal read works without it, but a review for the record
+can't confirm that an issue was never raised in the group, so every such claim stays unverified.
 
 The MCP server also serves these norms (as tools), but installing both does no harm.
+
+### Checking nits
+
+For full function, `ietf-reviewing` needs [idnits](https://github.com/ietf-tools/idnits) 3.x on
+your `PATH` -- `brew install idnits`, or `npm install -g @ietf-tools/idnits`. Without it, the
+skill checks nits by hand, which is slower and catches less.
 
 ## Install
 
@@ -78,9 +82,9 @@ cp -R ietf-contributing ietf-interpreting ietf-reviewing ietf-http ietf-new-work
 
 ### Claude Desktop
 
-The **Code** tab shares `~/.claude/skills`, so the steps above cover it. For **Chat**/**Cowork** (and claude.ai), upload each skill under **Customize → Skills → + → Upload a skill**. `ietf-contributing`, `ietf-interpreting` and `ietf-new-work` are single files, so upload `ietf-contributing/SKILL.md`, `ietf-interpreting/SKILL.md` and `ietf-new-work/SKILL.md` directly (no zip needed). `ietf-reviewing` and `ietf-http` each carry a `reference/` directory, so zip the whole directory first (`zip -r ietf-reviewing.zip ietf-reviewing`) and upload that.
+The **Code** tab shares `~/.claude/skills`, so the steps above cover it. For **Chat**/**Cowork** (and claude.ai), download each skill's zip from the [latest release](../../releases/latest) (or build them into `dist/` with `make zip`), then upload each one under **Customize → Skills → + → Upload a skill**.
 
-**Note**: Chat in Claude Desktop does _not_ have subagents; `ietf-reviewing` will still run there, but very slowly.
+**Note**: Chat (in Claude Desktop and on claude.ai) does _not_ have subagents; `ietf-reviewing` will still run there, but very slowly. Cowork and Code both have them.
 
 ### Updating
 
@@ -94,18 +98,3 @@ Then re-run the copy command for your tool to overwrite the installed copies -- 
 ## How they activate
 
 You don't invoke these manually. Your assistant reads each skill's short description at startup and loads the full guidance on its own when your task matches -- `ietf-contributing` when you ask it to help draft a message, comment, or review that goes out under your name; `ietf-interpreting` when you ask what a group decided or whether there's consensus; `ietf-reviewing` when you ask it to review or assess a draft; `ietf-http` when the draft in front of it defines a protocol or API over HTTP; `ietf-new-work` when you ask whether or where to take an idea to the IETF.
-
-## License
-
-Released under [CC BY 4.0](LICENSE) -- share or adapt freely, with attribution.
-
-The RFC texts under `ietf-http/reference/` and `ietf-reviewing/reference/` are
-excluded from that; they are Copyright (c) the IETF Trust or the Internet
-Society and the persons identified as their authors, and are reproduced in full
-under the [IETF Trust's legal
-provisions](https://trustee.ietf.org/license-info). They are the published
-`.txt` renderings from the RFC Editor, unchanged apart from stripping a
-byte-order mark, leading blank lines, and trailing whitespace.
-
-This describes IETF community norms as understood by its author. It is not a
-normative IETF document and carries no official standing.
