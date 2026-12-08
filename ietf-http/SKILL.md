@@ -361,6 +361,7 @@ Therefore, applications should:
 Applications MUST only use registered status codes, and MUST NOT re-specify their semantics -- even by copying their definition. It is NOT RECOMMENDED that specific reason phrases be required; the reason phrase has no function in HTTP, isn't guaranteed to be preserved, and isn't carried at all in HTTP/2 or HTTP/3.
 
 One request that carries several independent operations needs a status code for the whole as well as a result for each. 207 (Multi-Status) provides one (Section 11.1 of RFC 4918). Its default content is XML (Section 13 of RFC 4918), so a document using another format has to define it. See also "Batch Operations".
+
 ### Problem Details
 
 Where a document uses [Problem Details](https://www.rfc-editor.org/rfc/rfc9457), check that:
