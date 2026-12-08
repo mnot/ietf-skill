@@ -85,7 +85,7 @@ cp -R ietf-contributing ietf-interpreting ietf-reviewing ietf-http ~/.claude/ski
 
 The **Code** tab shares `~/.claude/skills`, so the steps above cover it. For **Chat**/**Cowork** (and claude.ai), download each skill's zip from the [latest release](../../releases/latest) (or build them into `dist/` with `make zip`), then upload each one under **Customize → Skills → + → Upload a skill**.
 
-**Note**: Chat in Claude Desktop does _not_ have subagents; `ietf-reviewing` will still run there, but very slowly.
+**Note**: Chat (in Claude Desktop and on claude.ai) does _not_ have subagents; `ietf-reviewing` will still run there, but very slowly. Cowork and Code both have them.
 
 ### Updating
 
