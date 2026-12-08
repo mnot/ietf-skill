@@ -204,7 +204,6 @@ A RECOMMENDED or default path is still a fixed path, and so is a path that examp
 
 The one exception to this is a `/.well-known` URI -- see "Discovery".
 
-
 Instead of statically defining URI paths, it is RECOMMENDED that applications define and use typed links -- either by adding URIs with specific semantics to application-specific representation formats, or by using the generically-typed link relations defined in [RFC 8288](https://www.rfc-editor.org/info/rfc8288/).
 
 The operational advantages are significant. Servers can arrange their resources with more flexibility, link between applications more easily, and redirect requests to different servers. Linking is also a natural mechanism for extensibility and capability management, since the document carrying the links can describe their targets. And it provides a form of cache invalidation: when a resource's state changes, change the affected links so that a fresh copy is fetched.
